@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The ROAR Racing Challenge</title><script>if(self!==top)document.documentElement.classList.add("framed");try{const s=document.documentElement.style,w=localStorage.getItem("paper").replace("wallpapers/",new URL("../../wallpapers/",document.baseURI).href);s.setProperty("--wall",w);s.setProperty("--wide",w.replace("wallpapers/","wallpapers/wide/"))}catch(e){}</script><link rel="icon" type="image/svg+xml" href="../../icons/computer.svg"><meta property="og:type" content="article"><meta property="og:title" content="The ROAR Racing Challenge"><meta property="og:description" content="How I used the track map in CARLA to work out where to brake and which line to take through the corners at Monza."><meta name="description" content="How I used the track map in CARLA to work out where to brake and which line to take through the corners at Monza.">
+<link rel="stylesheet" href="../article.css">
+<style>
+.movie{max-width:518px;margin:24px auto}
+.movie video{display:block;width:100%;height:auto;background:#101723}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.frames a{display:block;text-align:center;font:14px/1.5 var(--ui);font-variant-numeric:tabular-nums}
+.frames img{display:block;width:100%;height:auto;margin-bottom:4px}
+.frames span{display:block;color:var(--soft);font-size:13px}
+.trace svg{background:#fff;font:16px var(--ui);fill:#36445c}
+.trace .controls input{max-width:none;width:100%}
+.trace output{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;font-weight:bold}
+@media(max-width:480px){.frames{gap:4px}.frames a,.frames span{font-size:12px}.trace .controls{font-size:12px;gap:6px}}
+</style>
+</head><body>
+<div class="wall" aria-hidden="true"></div>
+<a class="skip" href="#doc">Skip to the article</a>
+
+<div class="desk" id="desk"><a class="dicon" href="../../index.html#about"><img src="../../icons/computer.svg" width="48" height="48" alt=""><span>My Computer</span></a><a class="dicon" href="../../index.html#blog"><img src="../../icons/folder-blog.svg" width="48" height="48" alt=""><span>My Documents</span></a><a class="dicon" href="../../index.html#projects"><img src="../../icons/folder-projects.svg" width="48" height="48" alt=""><span>My Projects</span></a><a class="dicon" href="../../index.html#control"><img src="../../icons/control.svg" width="48" height="48" alt=""><span>Control Panel</span></a><button class="dicon" id="reopen" type="button"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M3 1h27l11 11v39H3z" fill="#fff" stroke="#5b6f9a"/><path d="M30 1v11h11" fill="#dfe8fb" stroke="#5b6f9a"/><rect x="8" y="18" width="28" height="18" fill="#58a6f2"/><path d="M8 36V30q9-8 28 2v4z" fill="#3fa63a"/><path d="M8 41h28M8 45h20" stroke="#8fa0c4" stroke-width="2"/></svg><span>The ROAR Racing Challenge</span></button></div>
+
+<div class="win" id="win">
+<div class="tbar"><i class="tico" aria-hidden="true"></i><span class="ttl">The ROAR Racing Challenge</span><div class="wbtns"><button type="button" id="bmin" aria-label="Minimize the article window" title="Minimize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 9h6"/></svg></button><button type="button" id="bmax" aria-label="Maximize the article window" aria-pressed="false" title="Maximize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1.5 2.5h8v7h-8zM1.5 3h8"/></svg></button><button type="button" id="bclose" aria-label="Close the article window and go to My Documents" title="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7"/></svg></button></div></div>
+<div class="address"><a class="home" href="../../index.html#blog">&lsaquo; My Documents</a><label for="location">Address</label><div class="location"><i class="tico" aria-hidden="true"></i><select id="location" aria-label="Go to a section"></select></div></div>
+<div class="body">
+<aside class="side"><div class="pane">
+<details open><summary>In this post</summary><nav aria-label="In this post"><ol id="toc">
+<li><a href="#entry">Introduction</a></li>
+<li><a href="#backwards">Where do I start braking?</a></li>
+<li><a href="#ascari">Choosing a line through Ascari</a></li>
+<li><a href="#brakes">Two taps on the brakes</a></li>
+<li><a href="#last-run">The last two tenths</a></li>
+</ol></nav></details>
+<details open><summary>Race setup</summary><dl class="key">
+<dt><b>Track</b></dt><dd>Monza v1.1 in CARLA</dd>
+<dt><b>Distance</b></dt><dd>Three consecutive laps</dd>
+<dt><b>Controller</b></dt><dd>Python, 20 updates per second</dd>
+</dl></details>
+<details class="home" open><summary>My site</summary><ul class="key sitenav"><li><a href="../../index.html#about">My Computer</a></li><li><a href="../../index.html#blog">My Documents</a></li><li><a href="../../index.html#projects">My Projects</a></li><li><a href="../../index.html#control">Control Panel</a></li></ul></details>
+</div></aside>
+
+<main id="doc">
+<header class="hero" id="entry"><h1>The ROAR Racing Challenge</h1><p class="by">By Srinivas · <time datetime="2026-12-12">12 December 2026</time></p></header>
+<div class="col">
+<p class="lede">UC Berkeley runs a racing competition where each team submits a Python program that drives a car on its own. The organisers run each team’s code in a simulator and rank the entries by how long the cars take to finish.</p>
+<p>It’s the <a href="https://roar.berkeley.edu/fall-2026-roar-simulation-racing-series-competition-due-dec-11-2026/" target="_blank" rel="noopener">Simulation Racing Series</a>, part of Berkeley’s <a href="https://roar.berkeley.edu/" target="_blank" rel="noopener">Robot Open Autonomous Racing</a> (ROAR) program. For the fall 2026 challenge, the track was a virtual version of Monza, the Italian Grand Prix circuit.</p>
+<p>The clock starts with the car at a standstill and runs for three consecutive laps. If the car hits a wall hard enough, the simulator puts it back at the start with the clock still running.</p>
+<p>Berkeley had used the same track <a href="https://roar.berkeley.edu/summer-2026-simulation-racing-series-results/" target="_blank" rel="noopener">that summer</a>. Out of 22 entries, HKIS Racing won in 5:19.65. Monza Masters came second in 5:19.85. That’s a gap of two tenths of a second over three laps.</p>
+<p>The simulator asks the program what to do 20 times a second. In those two tenths of a second, the code gets four chances to adjust the steering, throttle and brakes.</p>
+<p>I ran the fall challenge locally to see how close I could get to those times with my own controller.</p>
+
+<section id="backwards"><h2>Where do I start braking?</h2><div class="hr"></div>
+<p>CARLA, the simulator, gave me the whole circuit as a list of points down the middle of the road. Once the race started, it also told me the car’s position, heading and speed. That gave me two problems to solve. Which path should the car follow, and how fast could it go at each point along the way?</p>
+<p>Suppose the car is halfway down a long straight. The next few points are dead ahead, so it’s easy enough to decide where to steer. Whether to keep accelerating depends on a turn that might still be a couple of hundred metres away.</p>
+<p>Since I already had the map, I could work that out before the race. I started by drawing a smoother path through the bends, letting it move a few metres either side of the centre of the road. At each point on that path I looked ten metres ahead and ten metres behind. Those three positions gave me an estimate of how tight the turn was and how fast the car could take it.</p>
+<p>Then I worked backwards from the slowest point on the lap. If I needed to be doing 80 km/h here, how fast could I be going one point earlier and still slow down in time? I repeated that calculation all the way around the circuit. By the time the car lined up at the start, I had a target speed for every point on the track.</p>
+<p>One number I had to pick was how much sideways acceleration the tyres could handle in a turn. With that set to 23 m/s², the car finished in 6:05.05. I changed just that number to 24.5 m/s², which let the controller take the same bends a little faster. The next run took 6:01.60.</p>
+<p>Here’s the end of lap two from that run. Watch the speed in the top left as the car approaches the right turn. It’s already slowing down while the road ahead still looks straight.</p>
+<figure>
+<div class="mini movie"><div class="mt"><h3>The end of the straight</h3><span class="tag">6:01.60 run · Lap 2</span></div>
+<video width="512" height="384" controls muted playsinline preload="metadata" poster="straight.jpg" aria-label="Chase camera showing the car slowing for a right turn followed by a left turn"><source src="straight.mp4" type="video/mp4"><a href="straight.mp4">Watch the end of lap two</a></video></div>
+<div class="frames">
+<a href="approach.jpg"><img src="approach.jpg" width="512" height="384" alt="On the straight before braking">257.5 km/h<span>1:50.50</span></a>
+<a href="turn.jpg"><img src="turn.jpg" width="512" height="384" alt="Turning right beside the inside fence">76.5 km/h<span>1:54.70</span></a>
+<a href="exit.jpg"><img src="exit.jpg" width="512" height="384" alt="Changing direction through the left turn">68.0 km/h<span>1:56.90</span></a>
+</div>
+<figcaption>Three frames from the same lap. The car briefly picks up speed between the two turns, then slows down again for the left.</figcaption>
+</figure>
+</section>
+
+<section id="ascari"><h2>Choosing a line through Ascari</h2><div class="hr"></div>
+<p>At Ascari the track goes left, right, then left again. If I let the car run all the way out to the right after the first left, it ends up on the inside of the next turn, with very little room to turn right.</p>
+<figure>
+<div class="mini movie"><div class="mt"><h3>Through Ascari</h3><span class="tag">6:01.60 run · Lap 2</span></div>
+<video width="512" height="384" controls muted playsinline preload="metadata" poster="ascari.jpg" aria-label="Chase camera showing the approach to Ascari and the three changes of direction"><source src="ascari.mp4" type="video/mp4"><a href="ascari.mp4">Watch the run through Ascari</a></video></div>
+<figcaption>At 1:03 on the lap clock the car is down to 111 km/h. It’s already back on full throttle with two turns still to go.</figcaption>
+</figure>
+<p>My first version used the same rule for smoothing the path almost everywhere. I ended up keeping a separate path for Ascari. I could move the car closer to the inside of one bend, then bring it back across the road a little earlier for the next one.</p>
+<p>There’s a slightly ridiculous bit in my code where I’m nudging the line left or right every 15 metres through that section. One of the adjustments is 15 centimetres.</p>
+<p>After a lot of changes to the line and the speed targets around the rest of the circuit, I got my controller down to <strong>5:37.95</strong> for three laps.</p>
+</section>
+
+<section id="brakes"><h2>Two taps on the brakes</h2><div class="hr"></div>
+<p>At that point I was still 18.30 seconds off the summer winning time. HKIS Racing had <a href="https://github.com/micahc123/roar2026" target="_blank" rel="noopener">published their code</a>, so I tried a version of their controller locally. It used a different racing line and braking logic. It finished in <strong>5:19.60</strong> with no resets, 18.35 seconds quicker than my controller.</p>
+<p>That put it 42 seconds ahead of the run in the clips. The car topped out at about 257 km/h in both runs. I wanted to see how the new controller handled Ascari, but I’d run the simulator with the viewer off. So I pulled four seconds out of the log.</p>
+<figure>
+<div class="mini trace">
+<div class="mt"><h3>Braking into Ascari</h3><span class="tag">5:19.60 run · Lap 2</span></div>
+<svg viewBox="0 0 488 242" role="img" aria-labelledby="trace-title trace-desc">
+<title id="trace-title">Speed and brake commands over four seconds at Ascari</title>
+<desc id="trace-desc">The brake is on from 163.50 to 164.20 seconds and again from 164.50 to 164.95. Speed continues to fall until 166.20 seconds.</desc>
+<text x="12" y="23" fill="#104da4">Speed (km/h)</text>
+<path stroke="#d8e0ee" d="M56 50h400"/><text x="46" y="55" text-anchor="end">250</text><path stroke="#d8e0ee" d="M56 75h400"/><text x="46" y="80" text-anchor="end">225</text><path stroke="#d8e0ee" d="M56 100h400"/><text x="46" y="105" text-anchor="end">200</text><path stroke="#d8e0ee" d="M56 125h400"/><text x="46" y="130" text-anchor="end">175</text><path stroke="#d8e0ee" d="M56 150h400"/><text x="46" y="155" text-anchor="end">150</text>
+<polyline fill="none" stroke="#145bc2" stroke-width="3" stroke-linejoin="round" points="56,45.67 61,45.57 66,45.47 71,45.37 76,45.28 81,45.19 86,45.10 91,45.01 96,44.93 101,44.85 106,44.77 111,44.78 116,45.27 121,46.46 126,48.28 131,50.50 136,53.03 141,55.79 146,58.72 151,61.79 156,64.96 161,68.21 166,71.53 171,74.89 176,78.29 181,81.65 186,84.77 191,87.61 196,90.21 201,92.49 206,94.43 211,96.15 216,97.96 221,100.10 226,102.59 231,105.29 236,108.16 241,111.14 246,114.22 251,117.31 256,120.32 261,123.03 266,125.36 271,127.41 276,129.20 281,130.79 286,132.21 291,133.47 296,134.62 301,135.66 306,136.62 311,137.50 316,138.31 321,139.07 326,139.76 331,140.39 336,140.97 341,141.48 346,141.94 351,142.32 356,142.64 361,142.90 366,143.08 371,143.18 376,143.21 381,143.17 386,143.05 391,142.85 396,142.59 401,142.26 406,141.88 411,141.44 416,140.97 421,140.47 426,139.94 431,139.40 436,138.86 441,138.31 446,137.78 451,137.25 456,136.73"/>
+<text x="49" y="180" text-anchor="end">Brake</text>
+<rect x="56" y="167" width="400" height="15" fill="#edf0f5"/>
+<g fill="#b43c20" id="zones"><rect x="106" y="167" width="70" height="15"/><rect x="206" y="167" width="45" height="15"/></g>
+<text x="56" y="206" text-anchor="middle">163</text><text x="156" y="206" text-anchor="middle">164</text><text x="256" y="206" text-anchor="middle">165</text><text x="356" y="206" text-anchor="middle">166</text><text x="456" y="206" text-anchor="middle">167</text><text x="256" y="232" text-anchor="middle">Race time (seconds)</text>
+<g id="cursor" transform="translate(251 0)"><path d="M0 33V185" stroke="#273344" stroke-dasharray="4 3"/><circle cy="117.31" r="5.5" fill="#145bc2" stroke="white" stroke-width="2"/></g>
+</svg>
+<div class="controls"><label for="sample">Race time</label><input type="range" id="sample" min="0" max="80" value="39" step="1">
+<output id="reading" for="sample"></output></div>
+</div>
+<figcaption>Blue shows the car’s speed. Red marks each brake command. The controller sends a new command every 0.05 seconds.</figcaption>
+</figure>
+<p>At 164.20 seconds the controller lets go of the brake. It’s going 222 km/h. Three tenths of a second later it’s doing 206 and the controller hits the brake again.</p>
+<p>The part I found interesting comes after that second tap. At 164.95 seconds the brake is off and the throttle is wide open. The car is still doing 183 km/h. It takes another 1.25 seconds to reach its lowest speed of 157 km/h.</p>
+<p>That’s the detail I’d have missed if I’d only looked at the speed trace. I wanted to know when to let go of the brake, and the lowest point on the blue line was already well into the turn.</p>
+</section>
+
+<section id="last-run"><h2>The last two tenths</h2><div class="hr"></div>
+<p>I tried setting a braking point for each of three corners. At Ascari I picked a spot on the map and told the car to start braking about 134 metres before it, a little earlier if it came in faster than expected.</p>
+<p>Say the car is 135 metres away. At 255 km/h, by the time my code runs again it’ll be about 131.5 metres away. It’ll have missed the mark by two and a half metres. So I let the controller squeeze the brake partway on the current update.</p>
+<p>My last local commit records <strong>5:19.40</strong> and two runs without a reset. I kept the project local, so my times don’t appear on Berkeley’s leaderboard. The last run I have a full log for is the 5:19.60 run in the chart.</p>
+<p>That log has one other timing I like. Those five minutes and 19.6 seconds took my computer 17 minutes and 28 seconds to simulate.</p>
+</section>
+<footer><p><a href="https://roar.gitbook.io/roar-competition-documentation/" target="_blank" rel="noopener">ROAR competition documentation</a> · <a href="https://github.com/micahc123/roar2026" target="_blank" rel="noopener">HKIS Racing’s code</a> · <a href="https://roar.berkeley.edu/opening-the-corner-late-apex-line-widening-and-per-sectiongrip-tuning-for-the-roar-monza-simulation-race/" target="_blank" rel="noopener">How they adapted ROAR_1_S25</a> · <a href="#entry">Back to the top</a></p></footer>
+</div></main></div>
+<div class="sbar"><span id="where">Introduction</span><span class="prog" aria-hidden="true"><i id="bar" style="width:0"></i></span><span id="pct">0% read</span></div>
+</div>
+
+<div class="task"><button type="button" id="start" aria-label="Start menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 23" aria-hidden="true"><g transform="skewX(-13) translate(4 0)"><path fill="#f35426" d="M0 4Q5 1 9 3v8Q5 9 0 12z"/><path fill="#87bf20" d="M10 3.4q5 2.4 9-.7v8q-4 3-9 .7z"/><path fill="#24a3e1" d="M0 13q5-3 9-1v8q-4-2-9 1z"/><path fill="#ffc82b" d="M10 12.5q5 2.4 9-.7v8q-4 3-9 .7z"/></g></svg>start</button><button type="button" id="tbtn" aria-pressed="true" title="Show or hide the article window"><i class="tico" aria-hidden="true"></i><span>The ROAR Racing Challenge</span></button><span class="tray"><time id="now"></time></span></div>
+<nav class="menu" id="menu" aria-label="Section menu" hidden><div class="mhead"><b>cheenchan</b><span>The ROAR Racing Challenge</span></div><div class="menucols"><ol></ol><div class="resources"><a href="../../index.html#about">My Computer</a><a href="../../index.html#blog">My Documents</a><a href="../../index.html#projects">My Projects</a><a href="../../index.html#control">Control Panel</a><hr><a href="https://roar.gitbook.io/roar-competition-documentation/" target="_blank" rel="noopener">ROAR documentation</a></div></div><div class="mfoot"><a href="#entry">↑ Back to the top</a></div></nav>
+
+<script src="../article.js"></script>
+<script>
+const sample=$('sample'),cursor=$('cursor'),speeds=document.querySelector('.trace polyline').points;
+function readSample(){
+ const point=speeds.getItem(+sample.value);
+ const braking=Array.from($('zones').children).some(rect=>point.x>=rect.x.baseVal.value&&point.x<rect.x.baseVal.value+rect.width.baseVal.value);
+ const time=(163+sample.value/20).toFixed(2)+' s';
+ cursor.setAttribute('transform','translate('+point.x+' 0)');
+ cursor.querySelector('circle').setAttribute('cy',point.y);
+ sample.setAttribute('aria-valuetext',time);
+ $('reading').textContent=time+' · '+(300-point.y).toFixed(1)+' km/h · Brake '+(braking?'on':'off');
+}
+sample.oninput=readSample;
+readSample();
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs><radialGradient id="s" ><stop offset="0" stop-color="#06142e" stop-opacity="0.7"/><stop offset="0.5" stop-color="#06142e" stop-opacity="0.4"/><stop offset="1" stop-color="#06142e" stop-opacity="0"/></radialGradient><radialGradient id="o" cx=".35" cy=".28" r=".78"><stop offset="0" stop-color="#d4f2ff"/><stop offset="0.3" stop-color="#58b4f7"/><stop offset="0.7" stop-color="#1767d2"/><stop offset="1" stop-color="#072f86"/></radialGradient><radialGradient id="l" gradientUnits="userSpaceOnUse" cx="17" cy="14" r="30"><stop offset="0" stop-color="#d9f7a0"/><stop offset="0.45" stop-color="#63bf3a"/><stop offset="1" stop-color="#146322"/></radialGradient><linearGradient id="h" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0.05"/></linearGradient><clipPath id="c"><circle cx="24" cy="23" r="19.3"/></clipPath></defs>
+<ellipse cx="24" cy="43.5" rx="20" ry="3.5" fill="url(#s)"/>
+<circle cx="24" cy="23" r="19.5" fill="url(#o)"/>
+<g clip-path="url(#c)"><path d="M7 11Q13 3 22 4L25 7 22 9.5 24 12 19.5 14.5 18 18.5 14.5 18 15 21.5 19 22.5 24 25 24.5 29 21 33 19.5 39 16.5 37 15 30 11.5 25.5 8.5 20 4 18ZM29 8 35 6 45 14V33L40 36 36.5 33 37 28.5 32 27 29.5 22.5 32 18.5 37 17.5 34 14 30.5 13.5ZM28 40 35 38 33 43H27Z" fill="url(#l)" stroke="#0c4d4a" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M24 3.5V42.5M4.5 23H43.5M8 12.5Q24 18 40 12.5M8 33.5Q24 28 40 33.5" fill="none" stroke="#fff" stroke-width=".8" opacity=".45"/><ellipse cx="24" cy="23" rx="10" ry="19.5" fill="none" stroke="#fff" stroke-width=".8" opacity=".45"/></g>
+<circle cx="24" cy="23" r="19.5" fill="none" stroke="#06276e" stroke-width="1.4"/>
+<path d="M8.5 18Q11 5.5 24 5.3T39.5 18Q32 13 24 13.2T8.5 18Z" fill="url(#h)"/>
+</svg>

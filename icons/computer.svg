@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs><radialGradient id="s" ><stop offset="0" stop-color="#06142e" stop-opacity="0.7"/><stop offset="0.5" stop-color="#06142e" stop-opacity="0.4"/><stop offset="1" stop-color="#06142e" stop-opacity="0"/></radialGradient><linearGradient id="f" x2="1" y2="1"><stop offset="0" stop-color="#fffef6"/><stop offset="0.5" stop-color="#ece5cd"/><stop offset="1" stop-color="#bdb28d"/></linearGradient><linearGradient id="d" x2="1"><stop offset="0" stop-color="#cfc5a3"/><stop offset="1" stop-color="#83785a"/></linearGradient><linearGradient id="t" x2="0" y2="1"><stop offset="0" stop-color="#fffef8"/><stop offset="1" stop-color="#dcd4b8"/></linearGradient><radialGradient id="n" cx=".3" cy=".25" r=".95"><stop offset="0" stop-color="#a6e0ff"/><stop offset="0.4" stop-color="#3b8df0"/><stop offset="1" stop-color="#0b3596"/></radialGradient></defs>
+<ellipse cx="24" cy="44.5" rx="22" ry="3" fill="url(#s)"/>
+<path d="M14 32H29L32 36.5H11.5Z" fill="url(#d)" stroke="#63593c" stroke-width="1.1"/>
+<path d="M33.5 7 41.5 4.5Q43.5 8 43 24L34.5 31.5Z" fill="url(#d)" stroke="#63593c" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M5.5 7.5 15 3.5Q28 2 41.5 4.5L33.5 7Z" fill="url(#t)" stroke="#63593c" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M4 9Q4 7.2 5.8 7.2L33 6.5Q34.7 6.5 34.8 8.2L35.3 30Q35.3 31.7 33.6 31.8L6.3 32.8Q4.6 32.8 4.6 31.2Z" fill="url(#f)" stroke="#63593c" stroke-width="1.4"/>
+<path d="M7.5 11.5Q19 9.3 31.2 10.5 32.3 18.5 31.6 26.5 20 28.7 8.3 27.7 7 19.5 7.5 11.5Z" fill="url(#n)" stroke="#173566" stroke-width="1.3"/>
+<path d="M9 12.5Q18 11 27 11.5 21 18.5 8.8 21Z" fill="#fff" opacity=".4"/>
+<circle cx="31" cy="29.4" r="1" fill="#55d02c" stroke="#2a7712" stroke-width=".4"/>
+<path d="M4.5 37.5 35 36Q36 36 36.6 36.8L41 42Q41.5 43.3 40 43.5L6 45Q4.5 45 4.2 43.7L2.8 39Q2.7 37.7 4.5 37.5Z" fill="url(#f)" stroke="#63593c" stroke-width="1.3"/>
+<path d="M6 39.7 34.5 38.3M6.5 41.5 36 40.1M7.5 43.2 37.2 41.9" stroke="#988c69" stroke-width="1.1" stroke-dasharray="2.6 .7"/>
+</svg>
